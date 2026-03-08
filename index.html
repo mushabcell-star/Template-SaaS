@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devco Nium - Premium SaaS Ecosystem</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        :root {
+            --primary: #6366f1;
+            --accent: #a855f7;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #030303;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .mesh-gradient {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140%;
+            height: 1000px;
+            background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.15) 0%, rgba(168, 85, 247, 0.05) 25%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(99, 102, 241, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #fff 0%, #a5b4fc 50%, #818cf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 25px rgba(99, 102, 241, 0.4);
+            transform: scale(1.02);
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s cubic-bezier(0.17, 0.55, 0.55, 1);
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Bento Grid Custom Height */
+        .bento-item { height: 100%; min-height: 250px; }
+    </style>
+</head>
+<body>
+
+    <div class="mesh-gradient"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 border-b border-white/5 bg-black/40 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-2 cursor-pointer group" onclick="showView('landing')">
+                <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center shadow-lg group-hover:rotate-12 transition-transform">
+                    <i data-lucide="box" class="text-white"></i>
+                </div>
+                <span class="text-2xl font-bold tracking-tighter">Devco Nium</span>
+            </div>
+
+            <div class="hidden md:flex items-center gap-10 text-sm font-medium text-gray-400">
+                <a href="#features" class="hover:text-white transition-colors">Platform</a>
+                <a href="#solutions" class="hover:text-white transition-colors">Solusi</a>
+                <a href="#pricing" class="hover:text-white transition-colors">Harga</a>
+                <div class="h-4 w-[1px] bg-white/10"></div>
+                <button onclick="showView('auth', 'login')" class="hover:text-white transition-colors">Masuk</button>
+                <button onclick="showView('auth', 'signup')" class="btn-primary text-white px-7 py-2.5 rounded-full font-bold">Mulai Gratis</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Landing View -->
+    <main id="landing-view">
+        <!-- Hero Section -->
+        <section class="relative pt-48 pb-24 px-6">
+            <div class="max-w-5xl mx-auto text-center animate-fade-up">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-indigo-300 text-xs font-bold tracking-widest uppercase mb-10">
+                    <span class="w-2 h-2 rounded-full bg-indigo-500 animate-ping"></span>
+                    The Future of Enterprise SaaS
+                </div>
+                
+                <h1 class="text-6xl md:text-8xl font-black tracking-tight mb-8 leading-[1.05] gradient-text">
+                    Kelola Inovasi <br /> Tanpa Batas.
+                </h1>
+                
+                <p class="max-w-2xl mx-auto text-lg md:text-xl text-gray-400 mb-12 leading-relaxed">
+                    Devco Nium menghadirkan infrastruktur digital paling aman dan cepat untuk startup hingga korporasi besar. Satukan tim, data, dan visi Anda.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-5">
+                    <button onclick="showView('auth', 'signup')" class="w-full sm:w-auto px-12 py-5 btn-primary text-white rounded-2xl font-bold text-lg flex items-center justify-center gap-3">
+                        Mulai Transformasi
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    </button>
+                    <button class="w-full sm:w-auto px-12 py-5 glass-card rounded-2xl font-bold text-lg hover:bg-white/5 transition-all">
+                        Tonton Demo
+                    </button>
+                </div>
+
+                <!-- Social Proof -->
+                <div class="mt-24 pt-10 border-t border-white/5">
+                    <p class="text-xs font-bold text-gray-500 uppercase tracking-[0.2em] mb-8">Terpercaya oleh Pemimpin Industri</p>
+                    <div class="flex flex-wrap justify-center items-center gap-12 opacity-30 grayscale hover:grayscale-0 transition-all duration-700">
+                        <span class="text-2xl font-bold">MICROSOFT</span>
+                        <span class="text-2xl font-bold">ADOBE</span>
+                        <span class="text-2xl font-bold">NETFLIX</span>
+                        <span class="text-2xl font-bold">AIRBNB</span>
+                        <span class="text-2xl font-bold">SLACK</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Bento Grid -->
+        <section id="features" class="py-32 px-6 scroll-reveal">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                    <div class="max-w-2xl">
+                        <h2 class="text-4xl md:text-5xl font-bold mb-4">Efisiensi yang Terukur.</h2>
+                        <p class="text-gray-400 text-lg">Platform kami dirancang untuk memangkas waktu kerja manual Anda hingga 40%.</p>
+                    </div>
+                    <a href="#" class="text-indigo-400 font-bold flex items-center gap-2 hover:underline">Lihat semua fitur <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Bento Item 1 -->
+                    <div class="md:col-span-2 glass-card rounded-[32px] p-10 flex flex-col justify-between group overflow-hidden relative">
+                        <div class="relative z-10">
+                            <div class="w-14 h-14 bg-indigo-500/10 rounded-2xl flex items-center justify-center text-indigo-400 mb-8 group-hover:scale-110 transition-transform">
+                                <i data-lucide="cpu" size="32"></i>
+                            </div>
+                            <h3 class="text-3xl font-bold mb-4">Neural Engine AI</h3>
+                            <p class="text-gray-400 text-lg max-w-md">Analisis prediktif yang membantu Anda mengambil keputusan bisnis sebelum masalah terjadi.</p>
+                        </div>
+                        <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-indigo-600/10 blur-[80px] rounded-full"></div>
+                    </div>
+                    <!-- Bento Item 2 -->
+                    <div class="glass-card rounded-[32px] p-10 group">
+                        <div class="w-14 h-14 bg-purple-500/10 rounded-2xl flex items-center justify-center text-purple-400 mb-8">
+                            <i data-lucide="globe" size="32"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Global Network</h3>
+                        <p class="text-gray-400">Akses secepat kilat dari mana saja di dunia dengan infrastruktur edge kami.</p>
+                    </div>
+                    <!-- Bento Item 3 -->
+                    <div class="glass-card rounded-[32px] p-10 group">
+                        <div class="w-14 h-14 bg-pink-500/10 rounded-2xl flex items-center justify-center text-pink-400 mb-8">
+                            <i data-lucide="lock" size="32"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Zero Trust</h3>
+                        <p class="text-gray-400">Standar keamanan tertinggi dengan enkripsi end-to-end yang tak tertembus.</p>
+                    </div>
+                    <!-- Bento Item 4 -->
+                    <div class="md:col-span-2 glass-card rounded-[32px] p-10 flex flex-col justify-between group overflow-hidden">
+                        <div>
+                            <div class="w-14 h-14 bg-emerald-500/10 rounded-2xl flex items-center justify-center text-emerald-400 mb-8">
+                                <i data-lucide="share-2" size="32"></i>
+                            </div>
+                            <h3 class="text-3xl font-bold mb-4">Kolaborasi Real-time</h3>
+                            <p class="text-gray-400 text-lg max-w-md">Bekerja bersama tim dalam satu kanvas tanpa konflik sinkronisasi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats -->
+        <section id="stats" class="py-32 bg-zinc-950/50 border-y border-white/5 scroll-reveal">
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-12">
+                <div class="text-center">
+                    <div class="text-6xl font-black mb-2 tracking-tighter">99.9<span class="text-indigo-500">%</span></div>
+                    <div class="text-gray-500 font-bold uppercase text-xs tracking-widest">SLA Guarantee</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-6xl font-black mb-2 tracking-tighter">12<span class="text-indigo-500">M</span></div>
+                    <div class="text-gray-500 font-bold uppercase text-xs tracking-widest">Data Processed</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-6xl font-black mb-2 tracking-tighter">500<span class="text-indigo-500">+</span></div>
+                    <div class="text-gray-500 font-bold uppercase text-xs tracking-widest">Global Clients</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-6xl font-black mb-2 tracking-tighter">24<span class="text-indigo-500">/7</span></div>
+                    <div class="text-gray-500 font-bold uppercase text-xs tracking-widest">Expert Support</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-40 px-6 scroll-reveal">
+            <div class="max-w-6xl mx-auto glass-card rounded-[60px] p-16 md:p-32 text-center relative overflow-hidden border-indigo-500/20">
+                <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-indigo-600/10 via-transparent to-purple-600/10"></div>
+                <div class="relative z-10">
+                    <h2 class="text-5xl md:text-7xl font-bold mb-8">Mulai Hari Ini.</h2>
+                    <p class="text-gray-400 text-xl mb-12 max-w-xl mx-auto">Bergabunglah dengan ekosistem digital tercanggih dan rasakan perbedaannya.</p>
+                    <button onclick="showView('auth', 'signup')" class="btn-primary text-white px-14 py-6 rounded-2xl font-black text-xl">Daftar Akun Sekarang</button>
+                    <p class="mt-8 text-sm text-gray-500 italic">Tanpa kartu kredit. Batalkan kapan saja.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-24 px-6 border-t border-white/5 bg-black">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-16">
+                <div class="max-w-xs">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center">
+                            <i data-lucide="box" class="text-white w-5 h-5"></i>
+                        </div>
+                        <span class="text-xl font-bold">Devco Nium</span>
+                    </div>
+                    <p class="text-gray-500 leading-relaxed text-sm">Memberdayakan bisnis global dengan teknologi ekosistem SaaS yang intuitif dan skalabel.</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-16">
+                    <div>
+                        <h4 class="text-white font-bold mb-6 text-sm uppercase tracking-widest">Produk</h4>
+                        <ul class="space-y-4 text-gray-500 text-sm">
+                            <li><a href="#" class="hover:text-white transition-all">Analitik</a></li>
+                            <li><a href="#" class="hover:text-white transition-all">Integrasi</a></li>
+                            <li><a href="#" class="hover:text-white transition-all">Keamanan</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold mb-6 text-sm uppercase tracking-widest">Support</h4>
+                        <ul class="space-y-4 text-gray-500 text-sm">
+                            <li><a href="#" class="hover:text-white transition-all">Pusat Bantuan</a></li>
+                            <li><a href="#" class="hover:text-white transition-all">API Docs</a></li>
+                            <li><a href="#" class="hover:text-white transition-all">Komunitas</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-span-2 md:col-span-1">
+                        <h4 class="text-white font-bold mb-6 text-sm uppercase tracking-widest">Newsletter</h4>
+                        <div class="flex gap-2">
+                            <input type="text" placeholder="Email Anda" class="bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-indigo-500">
+                            <button class="bg-white text-black p-2 rounded-lg"><i data-lucide="send" class="w-4 h-4"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="max-w-7xl mx-auto mt-24 pt-8 border-t border-white/5 flex justify-between items-center text-gray-600 text-xs font-bold uppercase tracking-widest">
+                <span>© 2024 Devco Nium Inc.</span>
+                <div class="flex gap-8">
+                    <a href="#">Twitter</a>
+                    <a href="#">Github</a>
+                    <a href="#">LinkedIn</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Auth View -->
+    <div id="auth-view" class="hidden min-h-screen pt-32 pb-20 px-6 flex items-center justify-center">
+        <div class="max-w-md w-full glass-card p-10 rounded-[40px] shadow-2xl relative overflow-hidden">
+            <div class="absolute -top-20 -right-20 w-40 h-40 bg-indigo-600/20 blur-[60px] rounded-full"></div>
+            
+            <div class="text-center mb-10 relative z-10">
+                <div class="w-16 h-16 bg-indigo-600/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                    <i data-lucide="box" class="text-indigo-500" size="32"></i>
+                </div>
+                <h2 id="auth-title" class="text-4xl font-bold mb-3 tracking-tight">Selamat Datang</h2>
+                <p id="auth-desc" class="text-gray-400">Masuk untuk melanjutkan ke dashboard Anda</p>
+            </div>
+
+            <div class="space-y-5 relative z-10">
+                <!-- Signup Extra Fields -->
+                <div id="signup-fields" class="hidden space-y-5">
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-gray-500 uppercase tracking-widest ml-1">Nama Lengkap</label>
+                        <div class="relative">
+                            <i data-lucide="user" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 w-5 h-5"></i>
+                            <input type="text" placeholder="John Doe" class="w-full bg-white/5 border border-white/10 rounded-2xl py-4 pl-12 pr-4 text-white focus:outline-none focus:border-indigo-500/50 transition-all">
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-gray-500 uppercase tracking-widest ml-1">Nomor HP</label>
+                        <div class="relative">
+                            <i data-lucide="phone" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 w-5 h-5"></i>
+                            <input type="tel" placeholder="+62 812..." class="w-full bg-white/5 border border-white/10 rounded-2xl py-4 pl-12 pr-4 text-white focus:outline-none focus:border-indigo-500/50 transition-all">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Common Fields -->
+                <div class="space-y-2">
+                    <label class="text-xs font-bold text-gray-500 uppercase tracking-widest ml-1">Alamat Email</label>
+                    <div class="relative">
+                        <i data-lucide="mail" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 w-5 h-5"></i>
+                        <input type="email" placeholder="nama@email.com" class="w-full bg-white/5 border border-white/10 rounded-2xl py-4 pl-12 pr-4 text-white focus:outline-none focus:border-indigo-500/50 transition-all">
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <div class="flex justify-between items-center ml-1">
+                        <label class="text-xs font-bold text-gray-500 uppercase tracking-widest">Kata Sandi</label>
+                        <a href="#" class="text-[10px] text-indigo-400 hover:underline">Lupa Password?</a>
+                    </div>
+                    <div class="relative">
+                        <i data-lucide="lock" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 w-5 h-5"></i>
+                        <input type="password" placeholder="••••••••" class="w-full bg-white/5 border border-white/10 rounded-2xl py-4 pl-12 pr-4 text-white focus:outline-none focus:border-indigo-500/50 transition-all">
+                    </div>
+                </div>
+
+                <button id="main-auth-btn" class="w-full btn-primary text-white py-4 rounded-2xl font-bold text-lg shadow-xl mt-4">
+                    Masuk Sekarang
+                </button>
+
+                <div class="relative py-4">
+                    <div class="absolute inset-0 flex items-center"><span class="w-full border-t border-white/10"></span></div>
+                    <div class="relative flex justify-center text-[10px] font-bold uppercase tracking-[0.3em]"><span class="bg-[#0a0a0a] px-4 text-gray-500">Atau</span></div>
+                </div>
+
+                <!-- Google Auth -->
+                <button class="w-full flex items-center justify-center gap-4 bg-white text-black py-4 rounded-2xl font-bold hover:bg-gray-200 transition-all active:scale-95 shadow-lg">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24">
+                        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
+                        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
+                        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05" />
+                        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
+                    </svg>
+                    Google
+                </button>
+            </div>
+
+            <p class="text-center mt-10 text-sm text-gray-500">
+                <span id="auth-footer-text">Belum punya akun?</span>
+                <button onclick="toggleAuthMode()" id="auth-toggle-btn" class="text-white font-bold hover:text-indigo-400 underline decoration-indigo-500 underline-offset-4 ml-1">Buat Akun</button>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        let currentAuthMode = 'login';
+
+        function showView(view, mode = 'login') {
+            const landing = document.getElementById('landing-view');
+            const auth = document.getElementById('auth-view');
+            
+            if (view === 'landing') {
+                landing.classList.remove('hidden');
+                auth.classList.add('hidden');
+                window.scrollTo(0, 0);
+            } else {
+                landing.classList.add('hidden');
+                auth.classList.remove('flex');
+                auth.classList.remove('hidden');
+                auth.classList.add('flex');
+                currentAuthMode = mode;
+                updateAuthUI();
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function toggleAuthMode() {
+            currentAuthMode = currentAuthMode === 'login' ? 'signup' : 'login';
+            updateAuthUI();
+        }
+
+        function updateAuthUI() {
+            const title = document.getElementById('auth-title');
+            const desc = document.getElementById('auth-desc');
+            const footerText = document.getElementById('auth-footer-text');
+            const toggleBtn = document.getElementById('auth-toggle-btn');
+            const mainBtn = document.getElementById('main-auth-btn');
+            const signupFields = document.getElementById('signup-fields');
+
+            if (currentAuthMode === 'login') {
+                title.innerText = 'Selamat Datang';
+                desc.innerText = 'Masuk untuk melanjutkan ke dashboard Anda';
+                footerText.innerText = 'Belum punya akun?';
+                toggleBtn.innerText = 'Buat Akun';
+                mainBtn.innerText = 'Masuk Sekarang';
+                signupFields.classList.add('hidden');
+            } else {
+                title.innerText = 'Daftar Devco Nium';
+                desc.innerText = 'Mulai perjalanan efisiensi Anda hari ini';
+                footerText.innerText = 'Sudah punya akun?';
+                toggleBtn.innerText = 'Masuk';
+                mainBtn.innerText = 'Daftar Gratis';
+                signupFields.classList.remove('hidden');
+            }
+            lucide.createIcons();
+        }
+
+        // Scroll Reveal Logic
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>
